@@ -8,19 +8,28 @@ This is a mobile-first web app for use by residents and visitors to Wells, Maine
 to go out onto the beaches of Wells.
 
 This app uses publicly-available data from NOAA (National Oceanic and Atmospheric Administration) to present the best time(s) of day to go out on the beach, or "beach time".
-More specifically, this app checks traditional astronomical tide charts, newer observational forecast systems, and water
-level measurements from Portland, Maine, and interprets that data into a (hopefully) accurate water level
-for Wells. This water level is compared against a value for the height of the beach itself to learn how much beach is available/accessible.
+The app estimates the current water level at Wells by adjusting the astronomical tide prediction with observations
+from Portland and Seavey Island. It compares the estimated water level with the height of the beach to determine
+how much space is available.
 This app also calculates and presents the times for dusk and dawn. It can only be beach time if there is enough of both beach space and daylight.
 
 Weather conditions (from OpenWeather) are presented alongside the beach times, but "beach time" in this app does not explicitly account for weather.
+
+## Screenshots
+
+These mobile views show the **Now**, **Week**, and **Learn** tabs. The tide and weather readings are simulated using the server's `frosting` test data.
+
+<p>
+  <img src="docs/screenshots/now.png" width="250" alt="Now shows a rising tide and the next times when the beach is accessible.">
+  <img src="docs/screenshots/week.png" width="250" alt="Week shows the daily weather forecast, beach times, and high and low tides.">
+  <img src="docs/screenshots/learn.png" width="250" alt="Learn lists questions about tide timing, causes, and measurements.">
+</p>
 
 ## Unique Features
 
 - Shows a live diagram of the estimated water level
 - Calculates and shows the best time to go out on the beach over a period of 5-6 days by checking water levels and sunrise/sunset
-- Uses multiple tide sources (traditional astronomical tide charts, the GoMOFS system, and Portland tidal measurements) for more accurate
-  water level and hi/lo predictions
+- Shows the estimated water level alongside predicted high and low tides
 - Share the app via QR code, native sharing, or copy-to-clipboard
 - Read FAQs about the tides
 
@@ -54,8 +63,29 @@ Some of the major tech used:
 - `luxon` (from `Moment`) for date/time handling.
 - `Cosmos` for UI testing.
 
+## Project guides
+
+Each project has its own README with source files, build steps, and ways to check a change.
+
+| Project | What it does |
+| --- | --- |
+| [Client](projects/client/README.md) | Renders the four tabs and their charts in React. |
+| [Server](projects/server/README.md) | Combines tide, daylight, and weather data into one API response. |
+| [ISO](projects/iso/README.md) | Shares route definitions, types, and date handling between the client and server. |
+| [Assets](projects/assets/README.md) | Builds the SVG icons used by the client. |
+
 ## Build
 
-Wells Beach Time is split up into separate projects to facilitate testing and to allow me to cleanly share code between frontend and backend without repeating.
+Follow the [development container setup](utility/local-dev/README.md) first. In the container, run the
+[monorepo build](utility/local-dev/build/README.md) from the repository root on first setup and after pulling changes.
 
-[node-mono-builder](https://github.com/messman/node-mono-builder) (also by me) is used to bind these projects together with `Verdaccio` and [node-mono-builder](https://github.com/messman/ts-webpack-builder) (also by me).
+```sh
+cd utility/local-dev/build
+npm ci
+node mono run build all --pushpull --install
+```
+
+[node-mono-builder](https://github.com/messman/node-mono-builder) builds the shared packages with
+[ts-webpack-builder](https://github.com/messman/ts-webpack-builder) and publishes them to the local Verdaccio
+registry. If npm cannot find a timestamped `@wbtdevlocal` package from another checkout, rerun the command
+above to publish local versions and install them in the projects that use them.
