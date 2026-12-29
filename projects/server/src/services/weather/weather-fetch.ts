@@ -341,7 +341,7 @@ function applyCommonPrecision<T extends WithoutIndicator<WeatherPointBase>>(entr
 		windDirection: entry.windDirection,
 		pressure: toPrecision(entry.pressure, 1),
 		cloudCover: toPrecision(entry.cloudCover, 3), // .xxx becomes xx.x%, so use 3 digits
-		visibility: entry.visibility ? toPrecision(entry.visibility, 1) : null,
+		visibility: entry.visibility === null ? null : toPrecision(entry.visibility, 1),
 		dewPoint: toPrecision(entry.dewPoint, 1),
 		uvi: toPrecision(entry.uvi, 1),
 		humidity: toPrecision(entry.humidity, 3), // .xxx becomes xx.x%, so use 3 digits

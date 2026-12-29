@@ -51,7 +51,7 @@ export const NowWeatherVisibility: React.FC = () => {
 		<FlexPanel title="Visibility">
 			<Container>
 				<TextContainer>
-					<StatisticText>{visibility || 6}{isFullVisibility && '+'}</StatisticText>
+					<StatisticText>{visibility ?? 6}{isFullVisibility && '+'}</StatisticText>
 					<UnitText>miles</UnitText>
 				</TextContainer>
 				{isFullVisibility && <DescriptionText>Completely clear.</DescriptionText>}
